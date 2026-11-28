@@ -1,0 +1,28 @@
+{
+  "repository": "https://github.com/immich-app/immich.git",
+  "tag": "v3.4.2",
+  "commit": "b6b4b80df113656bfa4872cab31c7319e89438a9",
+  "platform": "linux/amd64",
+  "test_images": {
+    "node": "node@sha256:862263c612aa437e3037674b85419622a9d93bff80aa1eee5398dfe686375532",
+    "python": "python@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b"
+  },
+  "android": {
+    "application_id": "com.star.immich",
+    "version_name": "3.4.2",
+    "version_code": 3040299,
+    "flutter_version": "3.47.2",
+    "flutter_commit": "d3b14c876900e553bc736ca19295fc09e3853e8e",
+    "flutter_sha256": "447878859d01ca9bfdb99a85f245af07ed8a15fedcd9d189c4749e8e92d1f185",
+    "rust_version": "1.99.1",
+    "sdk": 36,
+    "ndk": "28.2.13676358",
+    "abis": [
+      "armeabi-v7a",
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "openapi_generator_version": "7.26.0",
+    "openapi_generator_sha256": "1760050094997b9cc790cc1350be095f15da8c08a996b184d3eadc4ccda5e35e"
+  }
+}
