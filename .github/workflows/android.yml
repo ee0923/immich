@@ -1,0 +1,48 @@
+name: Build Android
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: immich-android
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash scripts/prepare-source.sh
+      - name: Make room for the isolated Android toolchain
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - name: Apply verified customization and prepare Android signing
+        env:
+          CUSTOMIZE_SCRIPT: ${{ secrets.CUSTOMIZE_SCRIPT }}
+          IMMICH_ANDROID_SIGNING: '1'
+        run: bash scripts/customize.sh
+      - name: Prepare Docker toolchain and check signing
+        run: bash scripts/android.sh toolchain
+      - name: Compile and test Android APKs
+        run: bash scripts/android.sh compile
+      - name: Sign and inspect Android APKs offline
+        run: bash scripts/android.sh package
+      - name: Upload verified APKs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: immich-android-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remove ephemeral signing files
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/immich-android-signing"

@@ -1,0 +1,9 @@
+{
+  "base_image": "ghcr.io/ee0923/immich-server@sha256:9947c1cf66bf1eaf5ef4c59a222c0ed94d7739d68807196f2220820d2ad4a276",
+  "release": "v3.4.2",
+  "artifact": "immich-web-3.4.2-7c26607.tar.gz",
+  "sha256": "1f33c63de21b49e347f3dd3cc9148800273737d23233faeaa19325215d6bcb40",
+  "kit_commit": "7c2660711012650aa0354d94db92238c25c2a779",
+  "patch_sha256": "00dae69d0603e86712f11701affab8cd6e4ebaf14eb3e4eb118a0fcf640c1f93",
+  "image": "ghcr.io/ee0923/immich-server:3.4.2-web-zoom-7c26607"
+}
